@@ -1,6 +1,6 @@
 /* ================================================================
    MOKSHA MOTORSPORTS — Partners Page Data & Renderer Architecture
-   Data-Driven Tier System: Powered By, Title, Platinum, Technical, Software, Past
+   Data-Driven Tier System: Powered By, Title, Platinum, Gold, Silver, Associate, Past
    ================================================================ */
 
 const tiersConfig = [
@@ -45,6 +45,24 @@ const tiersConfig = [
         name: "Inter-Citi Logistics",
         logo: "assets/inter-citi-logo.png",
         website: "https://inter-citi.com/"
+      }
+    ]
+  },
+  {
+    id: "silver-sponsor",
+    title: "SILVER SPONSORS",
+    layout: "2-up",
+    cardClass: "silver-sponsor-card",
+    partners: [
+      {
+        name: "Flying Tigers",
+        logo: "assets/flying-tigers-logo.png",
+        website: ""
+      },
+      {
+        name: "Ramoney",
+        logo: "assets/ramoney-logo.jpeg",
+        website: ""
       }
     ]
   },

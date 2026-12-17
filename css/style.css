@@ -2029,7 +2029,7 @@ button {
   line-height: 1;
 }
 
-/* Integrated Sponsor Wall Grid — 2 Tiered Rows (Top Donors + Associate Donors) */
+/* Integrated Sponsor Wall Grid — 3 Tiered Rows (Top Donors + Silver Sponsors + Associate Donors) */
 .sponsor-wall {
   display: flex;
   flex-direction: column;
@@ -2052,6 +2052,10 @@ button {
 .sponsor-wall-row-top,
 .sponsor-wall-row-2 {
   gap: 6rem;
+}
+
+.sponsor-wall-row-silver {
+  gap: 5.5rem;
 }
 
 /* 3-Logo Top Row: Center Spark Minda precisely on the page horizontal axis */
@@ -2107,15 +2111,15 @@ div.sponsor-wall-item {
   transition: filter 300ms ease, opacity 300ms ease, transform 300ms ease;
 }
 
-/* Dedicated sizing for Gujarat Tourism logo on homepage (+6pt) */
+/* Dedicated sizing for Gujarat Tourism logo on homepage */
 .sponsor-wall-row-top .sponsor-wall-logo[src*="gt-logo"] {
-  max-height: calc(105px + 6pt);
+  max-height: 120px;
   border-radius: 8px;
 }
 
-/* Dedicated sizing for Spark Minda logo on homepage (+23pt) */
+/* Dedicated sizing for Spark Minda logo on homepage */
 .sponsor-wall-logo[src*="smf-logo"] {
-  max-height: calc(105px + 23pt);
+  max-height: 140px;
   max-width: 400px;
 }
 
@@ -2132,10 +2136,10 @@ div.sponsor-wall-item {
   transition: color 300ms ease, opacity 300ms ease, transform 300ms ease;
 }
 
-/* Row 2 (Associate Donors): BKT, Ansys, Dassault, Maker Bhavan — Standard Scale */
-.sponsor-wall-row-4 .sponsor-wall-logo {
-  max-height: 48px;
-  max-width: 160px;
+/* Row 2 (Middle Row — Silver Sponsors): Flying Tigers, Ramoney — Medium Scale */
+.sponsor-wall-row-silver .sponsor-wall-logo {
+  max-height: 74px;
+  max-width: 220px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -2144,19 +2148,57 @@ div.sponsor-wall-item {
   transition: filter 300ms ease, opacity 300ms ease, transform 300ms ease;
 }
 
-/* Dedicated sizing bump for Dassault Systèmes logo on homepage */
-.sponsor-wall-logo[src*="ds-logo"] {
-  max-height: 85px;
+/* Flying Tigers: monochrome black-on-white PNG inverted cleanly onto dark theme */
+.sponsor-wall-logo[src*="flying-tigers"] {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  max-height: 150px;
   max-width: 230px;
-  transform: scale(1.45);
+  margin: -26px 0;
 }
 
-/* Dedicated styling for Inter-Citi Logistics logo on homepage (+6pt) */
+/* Ramoney: rounded golden card badge */
+.sponsor-wall-logo[src*="ramoney"] {
+  border-radius: 8px;
+  max-height: 74px;
+  max-width: 205px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Row 3 (Associate Donors): BKT, Ansys, Dassault, Maker Bhavan, Balaji Wires — Smallest Scale */
+.sponsor-wall-row-4 {
+  gap: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.sponsor-wall-row-4 .sponsor-wall-logo {
+  max-height: 48px;
+  max-width: 155px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  transition: filter 300ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.sponsor-wall-logo[src*="ds-logo"] {
+  max-height: 50px;
+  max-width: 165px;
+  transform: none;
+}
+
+.sponsor-wall-logo[src*="balaji-wires"] {
+  max-height: 54px;
+  max-width: 155px;
+}
+
+/* Dedicated styling for Inter-Citi Logistics logo on homepage */
 .sponsor-wall-logo[src*="inter-citi"] {
   background-color: #ffffff;
   border-radius: 8px;
   padding: 8px 18px;
-  max-height: calc(72px + 6pt);
+  max-height: 86px;
   max-width: 290px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   transition: filter 300ms ease, opacity 300ms ease;
@@ -2167,6 +2209,10 @@ div.sponsor-wall-item {
   .sponsor-wall-item:hover .sponsor-wall-logo {
     filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.25));
     opacity: 1;
+  }
+
+  .sponsor-wall-item:hover .sponsor-wall-logo[src*="flying-tigers"] {
+    filter: invert(1) drop-shadow(0 4px 12px rgba(255, 255, 255, 0.25));
   }
 
   .sponsor-wall-item:hover .sponsor-wall-text-logo {
@@ -2206,16 +2252,16 @@ div.sponsor-wall-item {
   }
 
   .sponsor-wall-logo[src*="smf-logo"] {
-    max-height: calc(75px + 23pt);
-    max-width: 295px;
+    max-height: 108px;
+    max-width: 300px;
   }
 
   .sponsor-wall-row-top .sponsor-wall-logo[src*="gt-logo"] {
-    max-height: calc(75px + 6pt);
+    max-height: 90px;
   }
 
   .sponsor-wall-logo[src*="inter-citi"] {
-    max-height: calc(52px + 6pt);
+    max-height: 64px;
   }
 
   .sponsor-wall-row-top .sponsor-wall-text-logo,
@@ -2224,9 +2270,40 @@ div.sponsor-wall-item {
     font-size: 1.7rem;
   }
 
+  .sponsor-wall-row-4 {
+    gap: 2rem 2.5rem;
+  }
+
   .sponsor-wall-row-4 .sponsor-wall-logo {
+    max-height: 38px;
+    max-width: 125px;
+  }
+
+  .sponsor-wall-logo[src*="ds-logo"] {
     max-height: 40px;
     max-width: 130px;
+    transform: none;
+  }
+
+  .sponsor-wall-logo[src*="balaji-wires"] {
+    max-height: 42px;
+    max-width: 125px;
+  }
+
+  .sponsor-wall-row-silver .sponsor-wall-logo {
+    max-height: 58px;
+    max-width: 185px;
+  }
+
+  .sponsor-wall-logo[src*="flying-tigers"] {
+    max-height: 118px;
+    max-width: 185px;
+    margin: -18px 0;
+  }
+
+  .sponsor-wall-logo[src*="ramoney"] {
+    max-height: 58px;
+    max-width: 165px;
   }
 }
 
@@ -2282,7 +2359,19 @@ div.sponsor-wall-item {
     margin: 0;
   }
 
-  /* Bottom Tier: 2x2 layout of the other 4 associate partners */
+  /* Middle Tier: 2-up layout for Silver Sponsors */
+  .sponsor-wall-row-silver {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1.5rem 1rem;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* Bottom Tier: 2-column grid for Associate Partners (5th logo centered) */
   .sponsor-wall-row-4 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -2294,11 +2383,16 @@ div.sponsor-wall-item {
     margin: 0 auto;
   }
 
+  .sponsor-wall-row-4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
   .sponsor-wall-row-top .sponsor-wall-logo,
   .sponsor-wall-row-2 .sponsor-wall-logo,
   .sponsor-wall-row-3 .sponsor-wall-logo {
-    max-height: 54px;
-    max-width: 160px;
+    max-height: 58px;
+    max-width: 165px;
   }
 
   .sponsor-wall-row-top .sponsor-wall-text-logo,
@@ -2308,30 +2402,52 @@ div.sponsor-wall-item {
   }
 
   .sponsor-wall-row-4 .sponsor-wall-logo {
+    max-height: 34px;
+    max-width: 115px;
+  }
+
+  .sponsor-wall-logo[src*="balaji-wires"] {
     max-height: 38px;
-    max-width: 120px;
+    max-width: 118px;
+  }
+
+  .sponsor-wall-row-silver .sponsor-wall-logo {
+    max-height: 46px;
+    max-width: 150px;
+  }
+
+  .sponsor-wall-logo[src*="flying-tigers"] {
+    max-height: 94px;
+    max-width: 150px;
+    margin: -14px 0;
+  }
+
+  .sponsor-wall-logo[src*="ramoney"] {
+    max-height: 46px;
+    max-width: 140px;
+    border-radius: 6px;
   }
 
   .sponsor-wall-logo[src*="ds-logo"] {
-    max-height: 60px;
-    max-width: 160px;
-    transform: scale(1.25);
+    max-height: 36px;
+    max-width: 118px;
+    transform: none;
   }
 
   /* Spark Minda full-width prominent scale */
   .sponsor-wall-logo[src*="smf-logo"] {
-    max-height: calc(62px + 23pt);
-    max-width: 300px;
+    max-height: 92px;
+    max-width: 280px;
   }
 
   /* GT & Inter-Citi slightly smaller scale in 2-up layout */
   .sponsor-wall-row-top .sponsor-wall-logo[src*="gt-logo"] {
-    max-height: calc(44px + 6pt);
-    max-width: 56px;
+    max-height: 62px;
+    max-width: 72px;
   }
 
   .sponsor-wall-logo[src*="inter-citi"] {
-    max-height: calc(36px + 6pt);
+    max-height: 46px;
     max-width: 165px;
     padding: 4px 10px;
   }
@@ -3665,6 +3781,7 @@ div.sponsor-wall-item {
 .powered-by-card .partner-tag,
 .platinum-sponsor-card .partner-tag,
 .gold-sponsor-card .partner-tag,
+.silver-sponsor-card .partner-tag,
 .associate-partner-card .partner-tag,
 .past-sponsor-card .partner-tag {
   font-family: var(--font-display);
@@ -3882,9 +3999,84 @@ div.sponsor-wall-item {
   }
 }
 
-/* Tier 04: ASSOCIATE PARTNERS (2x2 Centered Grid Layout - Electric Blue #00BBFF Accent) */
+/* Tier 04: SILVER SPONSORS (Metallic Silver #C0C0C0 Accent) */
+.silver-sponsor-card {
+  min-height: 215px;
+  width: 100%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #16181c 0%, #090a0c 100%);
+  border: 1px solid rgba(192, 192, 192, 0.38);
+  box-shadow: 0 8px 32px rgba(192, 192, 192, 0.06);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.silver-sponsor-card .partner-logo-img {
+  max-height: 95px;
+  max-width: 80%;
+}
+
+.partner-logo-img[src*="flying-tigers"] {
+  filter: invert(1) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15));
+  mix-blend-mode: screen;
+  max-height: 155px;
+  max-width: 85%;
+  margin: -22px 0;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.partner-logo-img[src*="ramoney"] {
+  border-radius: 10px;
+  max-height: 88px;
+  max-width: 82%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.silver-sponsor-card .placeholder-name {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  color: #C0C0C0;
+}
+
+.silver-sponsor-card .card-hover-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #C0C0C0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .silver-sponsor-card:hover {
+    border-color: rgba(216, 222, 233, 0.8);
+    background: linear-gradient(135deg, #1f2228 0%, #0d0e12 100%);
+    box-shadow: 0 12px 40px rgba(192, 192, 192, 0.2), inset 0 0 35px rgba(192, 192, 192, 0.12);
+  }
+
+  .silver-sponsor-card:hover .card-hover-border {
+    transform: scaleX(1);
+    width: 100%;
+    background-color: #C0C0C0;
+  }
+
+  .silver-sponsor-card:hover .partner-logo-img[src*="flying-tigers"] {
+    filter: invert(1) drop-shadow(0 4px 12px rgba(216, 222, 233, 0.35));
+    transform: scale(1.06);
+  }
+
+  .silver-sponsor-card:hover .partner-logo-img[src*="ramoney"] {
+    transform: scale(1.06);
+    box-shadow: 0 6px 24px rgba(192, 192, 192, 0.24);
+  }
+}
+
+/* Tier 05: ASSOCIATE PARTNERS (2x2 Centered Grid Layout - Electric Blue #00BBFF Accent) */
 .grid-2-up,
 .gold-sponsor-grid,
+.silver-sponsor-grid,
 .associate-partners-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4206,6 +4398,7 @@ div.sponsor-wall-item {
   .technical-partners-grid,
   .grid-2-up,
   .gold-sponsor-grid,
+  .silver-sponsor-grid,
   .software-sponsors-grid,
   .grid-register,
   .past-sponsors-grid {
@@ -4247,6 +4440,20 @@ div.sponsor-wall-item {
     max-height: 94px;
     max-width: 86%;
     padding: 9px 20px;
+  }
+
+  /* Tier 04: Silver Sponsors */
+  .silver-sponsor-card {
+    min-height: 195px;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="flying-tigers"] {
+    max-height: 132px;
+    margin: -18px 0;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="ramoney"] {
+    max-height: 76px;
   }
 
   /* Tier 04: Associate Partners */
@@ -4298,6 +4505,7 @@ div.sponsor-wall-item {
   .technical-partners-grid,
   .grid-2-up,
   .gold-sponsor-grid,
+  .silver-sponsor-grid,
   .software-sponsors-grid,
   .grid-register,
   .past-sponsors-grid {
@@ -4375,6 +4583,35 @@ div.sponsor-wall-item {
   .gold-sponsor-card .partner-tag {
     font-size: 1rem;
     margin-top: 1rem;
+  }
+
+  /* Tier 04: Silver Sponsors */
+  .silver-sponsor-card {
+    min-height: 175px;
+  }
+
+  .silver-sponsor-card .partner-tile-inner {
+    padding: 1.5rem 1.15rem 1.35rem;
+  }
+
+  .silver-sponsor-card .partner-logo-area {
+    min-height: 80px;
+    padding: 0.4rem;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="flying-tigers"] {
+    max-height: 112px;
+    margin: -14px 0;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="ramoney"] {
+    max-height: 66px;
+    border-radius: 8px;
+  }
+
+  .silver-sponsor-card .partner-tag {
+    font-size: 0.95rem;
+    margin-top: 0.9rem;
   }
 
   /* Tier 04: Associate Partners */
@@ -4459,6 +4696,15 @@ div.sponsor-wall-item {
   .gold-sponsor-card .partner-logo-img[src*="inter-citi"] {
     max-height: 68px;
     padding: 6px 14px;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="flying-tigers"] {
+    max-height: 98px;
+    margin: -10px 0;
+  }
+
+  .silver-sponsor-card .partner-logo-img[src*="ramoney"] {
+    max-height: 58px;
   }
 
   .associate-partner-card .partner-logo-img {
