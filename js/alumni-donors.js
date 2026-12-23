@@ -13,11 +13,19 @@
 const alumniDonors = [
   {
     name: "Puneet Swami",
-    photo: "assets/alumni-donors/puneet-swami-img.png",
+    photo: "assets/alumni-donors/puneet-swami-img.webp",
     linkedin: "https://www.linkedin.com/in/puneet-swami/",
     graduationYear: "2019",
     degree: "B.Tech Civil Engineering",
     donation: 80000
+  },
+  {
+    name: "Agam Shah",
+    photo: "assets/alumni-donors/agam-shah-img.jpg",
+    linkedin: "",
+    graduationYear: "2019",
+    degree: "B.Tech Materials Science and Engineering",
+    donation: 0
   },
   {
     name: "Akhilesh Ravi",

@@ -89,7 +89,7 @@ const tiersConfig = [
       },
       {
         name: "Maker Bhavan",
-        logo: "assets/AMKER BHAVAN.png",
+        logo: "assets/maker-bhavan-logo.png",
         website: "https://makerbhavan.iitgn.ac.in/wp/"
       },
        {

@@ -387,7 +387,7 @@ const teamsData = {
         name: "Khushal Manani",
         roles: ["Analysis"],
         initials: "KM",
-        img: "assets/team-members/khushal-manani-img.png",
+        img: "assets/team-members/khushal-manani-img.webp",
         linkedin: "",
         instagram: "",
         email: "moksha.sae@iitgn.ac.in"
@@ -423,7 +423,7 @@ const teamsData = {
         name: "Afraz Azeem",
         roles: ["Chassis"],
         initials: "AA",
-        img: "assets/team-members/afraz-azeem-img.png",
+        img: "assets/team-members/afraz-azeem-img.webp",
         linkedin: "",
         instagram: "",
         email: "moksha.sae@iitgn.ac.in"
