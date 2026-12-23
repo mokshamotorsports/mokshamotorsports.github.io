@@ -6,9 +6,8 @@
 /**
  * Alumni Donors Dataset
  * Note:
- * - 'donation' field is used ONLY for computing the aggregate total contribution.
- * - Individual donation amounts are never displayed publicly.
- * - To add a new alumnus: add an object with name, photo, linkedin, graduationYear (optional), degree (optional), and donation.
+ * - Individual donation amounts are not stored here; only the aggregate total (totalRaised) is kept.
+ * - To add a new alumnus: add an object with name, photo, linkedin, graduationYear (optional) and degree (optional).
  */
 const alumniDonors = [
   {
@@ -16,78 +15,84 @@ const alumniDonors = [
     photo: "assets/alumni-donors/puneet-swami-img.webp",
     linkedin: "https://www.linkedin.com/in/puneet-swami/",
     graduationYear: "2019",
-    degree: "B.Tech Civil Engineering",
-    donation: 80000
+    degree: "B.Tech Civil Engineering"
   },
   {
     name: "Agam Shah",
     photo: "assets/alumni-donors/agam-shah-img.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/aagamshah228/",
     graduationYear: "2019",
-    degree: "B.Tech Materials Science and Engineering",
-    donation: 0
+    degree: "B.Tech Materials Science and Engineering"
   },
   {
     name: "Akhilesh Ravi",
     photo: "assets/alumni-donors/akhilesh-ravi-img.jpeg",
     linkedin: "https://www.linkedin.com/in/akhileshravi/",
     graduationYear: "2020",
-    degree: "B.Tech Dual Major (CSE & EE)",
-    donation: 40000
+    degree: "B.Tech Dual Major (CSE & EE)"
   },
   {
     name: "Saksham Singal",
     photo: "assets/alumni-donors/saksham-singal-img.jpeg",
     linkedin: "https://www.linkedin.com/in/saksham-singal/",
     graduationYear: "2019",
-    degree: "B.Tech Mechanical Engineering",
-    donation: 20000
+    degree: "B.Tech Mechanical Engineering"
   },
   {
     name: "Ankit Agarwal",
     photo: "assets/alumni-donors/ankit-agarwal-img.jpeg",
     linkedin: "https://www.linkedin.com/in/ankit-agarwal-a369257a/",
     graduationYear: "2017",
-    degree: "B.Tech Mechanical Engineering",
-    donation: 10000
+    degree: "B.Tech Mechanical Engineering"
   },
   {
     name: "Jaydeep Kakadiya",
     photo: "assets/alumni-donors/jaydeep-kakadiya-img.jpeg",
     linkedin: "https://www.linkedin.com/in/jaydeep-kakadiya-4a5822171/",
     graduationYear: "2022",
-    degree: "B.Tech Mechanical Engineering",
-    donation: 10000
+    degree: "B.Tech Mechanical Engineering"
   },
   {
     name: "Narendra Saraswat",
-    photo: "",
-    linkedin: "",
-    graduationYear: "",
-    degree: "IIT Gandhinagar Alumnus",
-    donation: 10000
+    photo: "assets/alumni-donors/narendra-saraswat-img.jpg",
+    linkedin: "https://www.linkedin.com/in/narendra-sarswat-8409027a/",
+    graduationYear: "2017",
+    degree: "B.Tech Civil Engineering"
   },
   {
     name: "Saurav Nagar",
     photo: "assets/alumni-donors/saurav-nagar-img.jpeg",
     linkedin: "https://www.linkedin.com/in/sauravnagar/",
     graduationYear: "2019",
-    degree: "B.Tech Mechanical Engineering",
-    donation: 5000
+    degree: "B.Tech Mechanical Engineering"
   },
   {
     name: "Rohit Singh",
     photo: "assets/alumni-donors/rohit-singh-img.jpeg",
     linkedin: "https://www.linkedin.com/in/rohitsinghiitgn/",
     graduationYear: "2021",
-    degree: "B.Tech Mechanical Engineering",
-    donation: 0
+    degree: "B.Tech Mechanical Engineering"
+  },
+  {
+    name: "Yash Patil",
+    photo: "assets/team-members/yash-patil-img.jpg",
+    linkedin: "https://www.linkedin.com/in/yash-patil-0a034222a/",
+    graduationYear: "2025",
+    degree: "B.Tech Electrical Engineering"
+  },
+  {
+    name: "Tanish Phophalkar",
+    photo: "assets/team-members/tanish-img.jpg",
+    linkedin: "https://www.linkedin.com/in/tanish-phopalkar-4626a522a/",
+    graduationYear: "2025",
+    degree: "B.Tech Materials Science and Engineering"
   }
 ];
 
 /**
  * Alumni Donation Target Configuration & PDF Guide URL
  */
+const totalRaised = 175000; // Aggregate alumni contributions so far: ₹1,75,000 (update when new donations arrive)
 const donationTarget = 200000; // Official alumni donation target: ₹2,00,000 (2 Lacs)
 const DONATION_GUIDE_URL = "https://drive.google.com/file/d/162gmyBS_CX5_yW4P5T1eKNewoj8fdeUn/view?usp=sharing"; // Official Google Drive PDF URL
 
@@ -104,17 +109,6 @@ function initDonationGuide() {
   if (guideBtn && DONATION_GUIDE_URL) {
     guideBtn.href = DONATION_GUIDE_URL;
   }
-}
-
-/**
- * Calculates and formats the total aggregate contributions from alumni.
- */
-function calculateTotalDonation(donors) {
-  if (!Array.isArray(donors) || donors.length === 0) return 0;
-  return donors.reduce((sum, donor) => {
-    const val = Number(donor.donation);
-    return sum + (isNaN(val) ? 0 : val);
-  }, 0);
 }
 
 /**
@@ -172,7 +166,7 @@ function renderAlumniDonorsPage() {
  * Handles smooth animated filling of progress bar and count-up of stats
  */
 function animateProgressBarAndStats() {
-  const totalDonations = calculateTotalDonation(alumniDonors);
+  const totalDonations = totalRaised;
   const target = donationTarget > 0 ? donationTarget : 1;
   const rawPercentage = (totalDonations / target) * 100;
   const progressPercentage = Math.min(rawPercentage, 100);

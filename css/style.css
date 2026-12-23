@@ -2147,10 +2147,8 @@ div.sponsor-wall-item {
   transition: filter 300ms ease, opacity 300ms ease, transform 300ms ease;
 }
 
-/* Flying Tigers: monochrome black-on-white PNG inverted cleanly onto dark theme */
+/* Flying Tigers: shown in the PNG's original colors */
 .sponsor-wall-logo[src*="flying-tigers"] {
-  filter: invert(1);
-  mix-blend-mode: screen;
   max-height: 150px;
   max-width: 230px;
   margin: -26px 0;
@@ -2164,10 +2162,22 @@ div.sponsor-wall-item {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
-/* Row 3 (Associate Donors): BKT, Ansys, Dassault, Maker Bhavan, Balaji Wires — Smallest Scale */
+/* Row 3 (Associate Donors): BKT, Ansys, Dassault, Maker Bhavan, Balaji Wires, Adarsh Road Carrier — Smallest Scale */
 .sponsor-wall-row-4 {
-  gap: 3.5rem;
-  flex-wrap: wrap;
+  gap: clamp(1.25rem, 2.2vw, 3rem);
+  flex-wrap: nowrap;
+}
+
+/* Let associate logos shrink so all six stay on one line on narrower desktops */
+@media (min-width: 992px) {
+  .sponsor-wall-row-4 > .sponsor-wall-item {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .sponsor-wall-row-4 > .sponsor-wall-item > .sponsor-wall-logo {
+    width: 100%;
+  }
 }
 
 .sponsor-wall-row-4 .sponsor-wall-logo {
@@ -2192,6 +2202,11 @@ div.sponsor-wall-item {
   max-width: 155px;
 }
 
+/* Adarsh Road Carrier: tall panel logo, needs extra height to match visual weight */
+.sponsor-wall-row-4 .sponsor-wall-logo[src*="adarsh-road-carrier"] {
+  max-height: 96px;
+}
+
 /* Dedicated styling for Inter-Citi Logistics logo on homepage */
 .sponsor-wall-logo[src*="inter-citi"] {
   background-color: #ffffff;
@@ -2211,7 +2226,7 @@ div.sponsor-wall-item {
   }
 
   .sponsor-wall-item:hover .sponsor-wall-logo[src*="flying-tigers"] {
-    filter: invert(1) drop-shadow(0 4px 12px rgba(255, 255, 255, 0.25));
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.25));
   }
 
   .sponsor-wall-item:hover .sponsor-wall-text-logo {
@@ -2271,6 +2286,7 @@ div.sponsor-wall-item {
 
   .sponsor-wall-row-4 {
     gap: 2rem 2.5rem;
+    flex-wrap: wrap;
   }
 
   .sponsor-wall-row-4 .sponsor-wall-logo {
@@ -2380,6 +2396,10 @@ div.sponsor-wall-item {
     width: 100%;
     max-width: 380px;
     margin: 0 auto;
+  }
+
+  .sponsor-wall-row-4 .sponsor-wall-logo[src*="adarsh-road-carrier"] {
+    max-height: 72px;
   }
 
   .sponsor-wall-row-4 > :last-child:nth-child(odd) {
@@ -4015,8 +4035,7 @@ div.sponsor-wall-item {
 }
 
 .partner-logo-img[src*="flying-tigers"] {
-  filter: invert(1) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15));
-  mix-blend-mode: screen;
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15));
   max-height: 155px;
   max-width: 85%;
   margin: -22px 0;
@@ -4062,7 +4081,7 @@ div.sponsor-wall-item {
   }
 
   .silver-sponsor-card:hover .partner-logo-img[src*="flying-tigers"] {
-    filter: invert(1) drop-shadow(0 4px 12px rgba(216, 222, 233, 0.35));
+    filter: drop-shadow(0 4px 12px rgba(216, 222, 233, 0.35));
     transform: scale(1.06);
   }
 

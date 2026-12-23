@@ -96,7 +96,12 @@ const tiersConfig = [
           name: "Balaji Wires",
         logo: "assets/balaji-wires-logo.png",
         website: "http://balajiwires.in/",
-       }
+       },
+      {
+        name: "Adarsh Road Carrier",
+        logo: "assets/adarsh-road-carrier-logo.svg",
+        website: ""
+      }
     ]
   },
   {
@@ -252,7 +257,7 @@ function createPartnerTileHtml(partner, cardClass = '', isPast = false) {
 
   if (hasUrl && !isPast) {
     return `
-      <a href="${escapeHtml(partner.website)}" target="_blank" rel="noopener noreferrer" class="partner-card ${cardClass}" aria-label="Visit ${escapeHtml(partner.name)} website" style="${partner.name === 'Balaji Wires' ? 'grid-column: 1 / -1; justify-self: center; width: min(100%, 570px);' : ''}">
+      <a href="${escapeHtml(partner.website)}" target="_blank" rel="noopener noreferrer" class="partner-card ${cardClass}" aria-label="Visit ${escapeHtml(partner.name)} website">
         ${tileInner}
       </a>
     `;
