@@ -6692,3 +6692,17 @@ div.sponsor-wall-item {
   }
 }
 
+
+/* Inline link to the IIT Gandhinagar site inside body copy (Home, About) */
+.who-inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(223, 22, 70, 0.6);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease;
+}
+
+.who-inline-link:hover,
+.who-inline-link:focus-visible {
+  text-decoration-color: #DF1646;
+}
